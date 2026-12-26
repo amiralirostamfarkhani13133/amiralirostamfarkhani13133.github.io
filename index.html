@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050208" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MAHLA" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
+    <meta
+      name="description"
+      content="MAHLA — A Universe Made of Love. A cinematic particle bouquet of 411,001 points, butterflies, and a message in 128 languages."
+    />
+    <meta property="og:title" content="MAHLA — A Universe Made of Love" />
+    <meta
+      property="og:description"
+      content="Somewhere in this infinite universe, among billions of stars and countless flowers, my heart chooses you."
+    />
+    <meta property="og:type" content="website" />
+    <title>MAHLA — A Universe Made of Love</title>
+    <script type="module" crossorigin src="./assets/index-D_y1BUII.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bx9NTF5q.css">
+  </head>
+  <body>
+    <div id="app" class="app" data-state="loading">
+      <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+      <audio id="scoreAudio" src="./audio/music-to-watch-boys-to.m4a" preload="none" playsinline style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true"></audio>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+
+      <h1 class="sr-only">MAHLA — A Universe Made of Love</h1>
+      <p class="sr-only" id="srQuote"></p>
+
+      <div id="ui" class="ui">
+        <header class="topbar" id="topbar">
+          <button class="brand" id="brandBtn" type="button" aria-label="Replay from the beginning">
+            <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1.6c.52 5.9 4.1 9.48 10 10-5.9.52-9.48 4.1-10 10-.52-5.9-4.1-9.48-10-10 5.9-.52 9.48-4.1 10-10Z" />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">MAHLA</span>
+              <span class="brand__sub">love.js · made of love</span>
+            </span>
+          </button>
+
+          <nav class="controls" aria-label="Experience controls">
+            <button class="icon-btn" id="btnPlay" type="button" aria-label="Pause" title="Pause (Space)">
+              <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5.5v13M15 5.5v13" />
+              </svg>
+              <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8.5 5.8 18 12l-9.5 6.2V5.8Z" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnButterflies" type="button" aria-label="Release more butterflies" title="More butterflies (B)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 11.8c-.8-2.9-2.3-5.4-4.8-6.5-2-.9-3.5.8-3.1 2.8.5 2.7 3 4.2 7.9 3.7Zm0 0c.8-2.9 2.3-5.4 4.8-6.5 2-.9 3.5.8 3.1 2.8-.5 2.7-3 4.2-7.9 3.7Zm0 0c-.4 1.9-1.6 4-3.1 5.3m3.1-5.3c.4 1.9 1.6 4 3.1 5.3M12 6.4v9.5" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnMute" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound (M)">
+              <svg class="icon icon--vol" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" />
+                <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" />
+              </svg>
+              <svg class="icon icon--muted" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" />
+                <path d="m16 9.5 5 5m0-5-5 5" />
+              </svg>
+            </button>
+            <button class="pill-btn" id="btnLang" type="button" aria-haspopup="dialog" aria-label="Choose a language" title="128 languages (L)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M3.5 12h17M12 3.5c2.6 2.5 3.9 5.3 3.9 8.5s-1.3 6-3.9 8.5c-2.6-2.5-3.9-5.3-3.9-8.5s1.3-6 3.9-8.5Z" />
+              </svg>
+              <span class="pill-btn__label" id="langLabel" dir="auto">فارسی</span>
+            </button>
+            <button class="icon-btn" id="btnSettings" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-expanded="false" title="Settings">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h9m4 0h3M4 17h3m4 0h9M4 12h16" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnFullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)">
+              <svg class="icon icon--expand" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+              </svg>
+              <svg class="icon icon--shrink" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
+              </svg>
+            </button>
+          </nav>
+        </header>
+
+        <div class="chapter" id="chapter" aria-hidden="true">
+          <span class="chapter__comment">/*</span>
+          <span class="chapter__numeral" id="chapterNumeral">I</span>
+          <span class="chapter__line"></span>
+          <span class="chapter__name" id="chapterName">The Void</span>
+          <span class="chapter__comment">*/</span>
+        </div>
+
+        <div class="whisper" id="whisper" aria-live="polite" aria-atomic="true">
+          <span class="whisper__lang" id="whisperLang"></span>
+          <p class="whisper__text" id="whisperText" lang="fa" dir="rtl"></p>
+        </div>
+
+        <figure class="quote" id="quote" aria-hidden="true">
+          <span class="quote__mark quote__mark--open" aria-hidden="true">“</span>
+          <blockquote id="quoteText"></blockquote>
+          <span class="quote__mark quote__mark--close" aria-hidden="true">”</span>
+        </figure>
+
+        <div class="code-card" id="codeCard" aria-hidden="true">
+          <div class="code-card__bar">
+            <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-card__file">forever.js</span>
+            <span class="code-card__tag">love · ∞</span>
+          </div>
+          <div class="code-card__code">
+            <div class="code-card__line"><span class="code-card__ln">1</span><code><span class="tok-key">while</span> <span class="tok-punc">(</span><span class="tok-var">heart</span><span class="tok-punc">.</span><span class="tok-fn">beats</span><span class="tok-punc">)</span> <span class="tok-punc">{</span></code></div>
+            <div class="code-card__line"><span class="code-card__ln">2</span><code><span class="tok-indent"></span><span class="tok-var">universe</span><span class="tok-punc">.</span><span class="tok-fn">bloom</span><span class="tok-punc">(</span><span class="tok-str">"Mahla"</span><span class="tok-punc">);</span></code></div>
+            <div class="code-card__line"><span class="code-card__ln">3</span><code><span class="tok-indent"></span><span class="tok-key">return</span> <span class="tok-var">love</span><span class="tok-punc">.</span><span class="tok-fn">forever</span><span class="tok-punc">(</span><span class="tok-var">you</span><span class="tok-punc">);</span></code></div>
+            <div class="code-card__line code-card__line--sig"><span class="code-card__ln">4</span><span class="code-card__comment">//</span><p class="signature" id="signature" lang="fa" dir="rtl" aria-hidden="true">دوستت دارم، مهلا.</p></div>
+          </div>
+        </div>
+
+        <p class="hint" id="hint">
+          <span>Drag to turn · Scroll or pinch to zoom</span>
+          <i aria-hidden="true"></i>
+          <span>Click a flower to step inside</span>
+          <i aria-hidden="true"></i>
+          <span>Tap a butterfly to set it free</span>
+        </p>
+      </div>
+
+      <div class="scrim" id="scrim" hidden></div>
+
+      <aside class="panel settings" id="settings" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
+        <div class="panel__head">
+          <div>
+            <p class="panel__eyebrow">Make it yours</p>
+            <h2 id="settingsTitle">Settings</h2>
+          </div>
+          <button class="icon-btn icon-btn--small" id="settingsClose" type="button" aria-label="Close settings">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="setting">
+          <div class="setting__row">
+            <span class="setting__label">Visual quality</span>
+            <span class="setting__meta" id="qualityNote">Auto · Balanced</span>
+          </div>
+          <div class="segmented" id="qualitySeg" role="radiogroup" aria-label="Visual quality">
+            <button type="button" role="radio" data-quality="auto" aria-checked="true">Auto</button>
+            <button type="button" role="radio" data-quality="ultra" aria-checked="false">Ultra</button>
+            <button type="button" role="radio" data-quality="balanced" aria-checked="false">Balanced</button>
+            <button type="button" role="radio" data-quality="performance" aria-checked="false">Lite</button>
+          </div>
+        </div>
+
+        <div class="setting">
+          <div class="setting__row">
+            <label class="setting__label" for="volume">Soundtrack volume</label>
+            <output class="setting__meta" id="volumeOut" for="volume">72%</output>
+          </div>
+          <input class="range" id="volume" type="range" min="0" max="100" step="1" value="72" />
+        </div>
+
+        <div class="setting">
+          <div class="setting__row">
+            <span class="setting__label">Custom soundtrack</span>
+          </div>
+          <p class="setting__desc" id="customTrackName">Music To Watch Boys To — Lana Del Rey</p>
+          <div class="file-row">
+            <label class="ghost-btn" for="audioFile">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" /></svg>
+              <span>Choose audio</span>
+            </label>
+            <input id="audioFile" type="file" accept="audio/*" hidden />
+            <button class="text-btn" id="clearAudio" type="button" hidden>Use Lana Del Rey soundtrack</button>
+          </div>
+        </div>
+
+        <div class="setting setting--switch">
+          <div>
+            <span class="setting__label" id="motionLabel">Gentler motion</span>
+            <p class="setting__desc">Softer shimmer and camera drift.</p>
+          </div>
+          <button class="switch" id="motionToggle" type="button" role="switch" aria-checked="false" aria-labelledby="motionLabel"><i></i></button>
+        </div>
+
+        <p class="panel__foot">Space — pause · M — sound · L — languages · F — fullscreen</p>
+      </aside>
+
+      <section class="lang" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langTitle" hidden>
+        <div class="lang__sheet" id="langSheet">
+          <header class="lang__head">
+            <div>
+              <p class="panel__eyebrow">In every language</p>
+              <h2 id="langTitle">One heart, <em id="langCount">128</em> voices.</h2>
+            </div>
+            <button class="icon-btn icon-btn--small" id="langClose" type="button" aria-label="Close languages">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </header>
+
+          <div class="lang__featured" id="langFeatured">
+            <div class="lang__featured-top">
+              <span class="lang__featured-label">Your whisper before the finale</span>
+              <span class="lang__featured-name" id="featuredName"></span>
+            </div>
+            <p class="lang__featured-text" id="featuredText" dir="auto" lang="fa"></p>
+            <span class="lang__featured-note">Your pick is also whispered on screen just before the final chapter.</span>
+          </div>
+
+          <div class="lang__search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.3" />
+              <path d="m15.6 15.6 4.4 4.4" />
+            </svg>
+            <input
+              id="langSearch"
+              type="search"
+              placeholder="Search by language, name or script…"
+              aria-label="Search languages"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+            <span class="lang__results" id="langResults" aria-live="polite">128</span>
+          </div>
+
+          <ul class="lang__list" id="langList" aria-label="Languages"></ul>
+          <p class="lang__empty" id="langEmpty" hidden>No language found — try “love”, “fa”, or search in a native script.</p>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="sr-only" id="srStatus" aria-live="polite"></div>
+
+      <section class="entry" id="entry" aria-labelledby="entryTitle">
+        <div class="entry__stars" aria-hidden="true"></div>
+        <div class="entry__glow entry__glow--rose" aria-hidden="true"></div>
+        <div class="entry__glow entry__glow--blue" aria-hidden="true"></div>
+        <div class="entry__content">
+          <p class="entry__eyebrow"><span></span>A universe made of love<span></span></p>
+          <h1 class="entry__title" id="entryTitle" aria-label="Mahla">MAHLA</h1>
+          <p class="entry__sub">
+            A little cosmos of flowers, starlight and butterflies —<br class="entry__br" />
+            written in code, made only for you.
+          </p>
+          <div class="entry__code" aria-hidden="true">
+            <span class="tok-key">const</span>
+            <span class="tok-var">forever</span>
+            <span class="tok-op">=</span>
+            <span class="tok-fn">love</span><span class="tok-punc">(</span><span class="tok-str">"Mahla"</span><span class="tok-punc">);</span>
+            <span class="tok-com">// 411,001 particles, one heart</span>
+          </div>
+          <div class="entry__actions">
+            <button class="enter-btn" id="enterBtn" type="button" disabled>
+              <span class="enter-btn__label" id="enterLabel">Gathering starlight</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" /></svg>
+            </button>
+            <div class="entry__load" id="entryLoad" aria-hidden="true">
+              <div class="entry__bar"><i id="loadFill"></i></div>
+              <span id="loadPct">0%</span>
+            </div>
+          </div>
+          <p class="entry__hint" id="entryHint">Best experienced with sound on. Headphones recommended.</p>
+        </div>
+        <p class="entry__foot">while (heart.beats) { love("Mahla") } · 128 languages</p>
+      </section>
+
+      <div class="fatal" id="fatal" hidden>
+        <div class="fatal__card">
+          <p class="panel__eyebrow">A small hiccup</p>
+          <h2>This universe couldn’t wake up.</h2>
+          <p id="fatalMessage">Your browser may not support WebGL 2. Try a recent version of Chrome, Edge, Firefox or Safari.</p>
+          <button class="enter-btn" id="fatalRetry" type="button"><span>Try again</span></button>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div class="noscript">
+        <h1>MAHLA — A Universe Made of Love</h1>
+        <p>Please enable JavaScript to enter this interactive universe.</p>
+      </div>
+    </noscript>
+  </body>
+</html>
